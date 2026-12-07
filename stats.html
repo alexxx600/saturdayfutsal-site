@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="/assets/css/theme.css" />
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SFC Stats Dashboard v1.2.2</title>
@@ -30,10 +31,10 @@
   input[type="search"] { padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1; min-width:260px; }
   select { padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1; }
     :root {
-    --brand:#c6ff00;
+    --brand:#65c9e2;
     --bg:#0c1014;
-    --surface:#121821;
-    --surface-2:#171e28;
+    --surface:#111e30;
+    --surface-2:#16283d;
     --text:#f8fafc;
     --muted:#94a3b8;
     --border:rgba(255,255,255,.08);
@@ -505,14 +506,15 @@
   }
 
   .site-brand-mark {
-    width:42px;
+    width:58px;
     height:42px;
     border-radius:14px;
     display:grid;
     place-items:center;
-    background:var(--brand);
+    background:transparent;
     color:#08110a;
     box-shadow:0 8px 24px var(--glow);
+    object-fit:contain;
   }
 
   .site-links {
@@ -535,9 +537,11 @@
 
   .site-links a:hover,
   .site-links a.active {
-    color:#08110a;
-    background:var(--brand);
-    border-color:rgba(198,255,0,.35);
+    color:var(--sfc-cyan) !important;
+    background:transparent !important;
+    border-color:transparent !important;
+    text-decoration:underline;
+    text-underline-offset:6px;
   }
 
   .site-meta {
@@ -620,21 +624,69 @@
     }
   }
 
+  /* Statistics performance-centre overrides */
+  body { background:var(--sfc-bg) !important; }
+  .site-header { background:var(--sfc-surface) !important; padding:14px 24px; }
+  .site-nav { max-width:1440px; }
+  main { max-width:1440px; }
+  .hero, .card { border-radius:4px; background:var(--sfc-surface) !important; border-color:var(--sfc-border); box-shadow:none; }
+  .hero { padding:28px; }
+  .hero-grid { display:block; }
+  .hero .match-card { display:none; }
+  .hero { padding:20px 28px; margin-bottom:16px; }
+  .hero-sub { margin-top:10px; }
+  .sfc-lockup { display:block; }
+  .sfc-mark { display:none; }
+  .sfc-title { font-size:clamp(42px,6vw,72px); }
+  .hero-kicker, .pill { background:rgba(101,201,226,.12); border-color:rgba(101,201,226,.28); color:var(--sfc-cyan); }
+  .hero-title .accent, .count-num, .kpi-value, .podium-total { color:var(--sfc-cyan); text-shadow:none; }
+  .match-card, .kpi, .chip { background:var(--sfc-surface-2); border-color:var(--sfc-border); }
+  .hero-btn { background:var(--sfc-cyan); color:var(--sfc-navy-text); box-shadow:none; }
+  .hero-note { color:var(--sfc-cyan-soft); }
+  input[type="search"], select { background:var(--sfc-surface-2); color:var(--sfc-text); border-color:var(--sfc-border); }
+  thead th { background:var(--sfc-surface-2); color:var(--sfc-cyan-soft); border-color:var(--sfc-border); }
+  tbody td { border-color:var(--sfc-border); }
+  tr:hover td { background:rgba(101,201,226,.08); }
+  .podium-player.first { background:linear-gradient(180deg,rgba(101,201,226,.16),var(--sfc-surface-2)); border-color:rgba(101,201,226,.32); }
+  .podium-avatar { background:rgba(101,201,226,.12); color:var(--sfc-cyan); border-color:rgba(101,201,226,.28); }
+  .player-link:hover, .podium-link:hover { color:var(--sfc-cyan); }
+  .player-avatar { width:64px; height:64px; border-radius:50%; object-fit:cover; display:block; }
+  .table-avatar { width:28px; height:28px; border-radius:50%; object-fit:cover; display:inline-grid; place-items:center; background:var(--sfc-surface-2); color:var(--sfc-cyan); font-size:11px; font-weight:800; margin-right:8px; vertical-align:middle; }
+  .avatar-fallback { display:none; }
+  .player-cell { white-space:nowrap; }
+  .stat-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .stat-tabs button { background:transparent; color:var(--sfc-muted); border:1px solid var(--sfc-border); padding:8px 12px; border-radius:3px; cursor:pointer; }
+  .stat-tabs button:hover, .stat-tabs button.active { background:var(--sfc-cyan); color:var(--sfc-navy-text); }
+  .stat-tabs button:not(.active) { background:var(--sfc-surface-2); color:var(--sfc-muted); }
+  #top5 { display:none !important; }
+  .podium-player { padding:14px; min-height:190px !important; }
+  .podium-player.first { border-color:var(--sfc-cyan); }
+  .podium-rank { font-size:16px; color:var(--sfc-cyan); font-weight:900; letter-spacing:.08em; }
+  .podium-avatar { width:110px; height:105px; border-radius:3px; margin:0 auto 10px; overflow:hidden; }
+  .podium-avatar .player-avatar { width:100%; height:100%; border-radius:0; object-fit:cover; }
+  .podium-avatar .avatar-fallback { width:100%; height:100%; display:grid; place-items:center; border-radius:0; }
+  .table-avatar { width:30px; height:30px; min-width:30px; margin-right:9px; }
+  .player-cell { display:flex; align-items:center; }
+  .avg-stat { font-variant-numeric:tabular-nums; }
+  .sfc-lockup { margin:0; }
+  .site-brand-mark { box-shadow:none !important; }
+  #tbl tbody tr:nth-child(-n+3) { background:rgba(101,201,226,.045); }
 </style>
 </head>
 <body>
   <header class="site-header">
     <div class="site-nav">
       <a class="site-brand" href="/index.html">
-        <span class="site-brand-mark">SFC</span>
+        <img class="site-brand-mark" src="/assets/branding/sfc-logo-reference.webp" alt="SFC" />
         <span>Saturday Futsal</span>
       </a>
       <nav class="site-links" aria-label="Main navigation">
         <a href="/index.html">Home</a>
         <a href="/stats.html" class="active">Stats</a>
         <a href="#">RSVP</a>
-        <a href="#">Players</a>
         <a href="#">News</a>
+        <a href="/gallery.html">Gallery</a>
+        <a href="/competition.html">Competition</a>
       </nav>
     </div>
     <div class="meta site-meta" id="meta">Loading latest data…</div>
@@ -647,7 +699,7 @@
         <div class="sfc-lockup">
           <div class="sfc-mark">SFC</div>
           <div>
-            <h2 class="hero-title sfc-title">SFC</h2>
+            <h2 class="hero-title sfc-title">Player Statistics</h2>
             <p class="hero-sub">
               Stats dashboard for Saturday Futsal — track the ladder, top performers,
               season totals and gameweek-by-gameweek form.
@@ -693,6 +745,13 @@
   </section>
 
   <section class="card">
+      <div class="stat-tabs" role="tablist">
+        <button class="active" data-stat="Total goals +Assists(All season )">Contributions</button>
+        <button data-stat="Total goals  (All season stats)">Goals</button>
+        <button data-stat="Total Assists (All season stats)">Assists</button>
+        <button data-stat="Total games played (All season stats)">Appearances</button>
+        <button data-stat="Average Total contribution">Contributions / Appearance</button>
+      </div>
       <div class="search">
         <select id="seasonSelect"></select>
         <select id="gameweekSelect">
@@ -714,7 +773,7 @@
   <div id="seasonTotals" class="totals">
     <div class="pill">Season totals</div>
     <div class="totals-grid">
-      <div class="kpi"><div class="kpi-label">Total Games</div><div class="kpi-value" id="totGames">—</div></div>
+      <div class="kpi"><div class="kpi-label">Total Appearances</div><div class="kpi-value" id="totGames">—</div></div>
       <div class="kpi"><div class="kpi-label">Total Goals</div><div class="kpi-value" id="totGoals">—</div></div>
       <div class="kpi"><div class="kpi-label">Total Assists</div><div class="kpi-value" id="totAssists">—</div></div>
       <div class="kpi"><div class="kpi-label">Total Goals+Assists</div><div class="kpi-value" id="totGA">—</div></div>
@@ -802,6 +861,7 @@ function fmt(n) {
   if (n === null || n === undefined || isNaN(n)) return "0";
   return Number(n).toLocaleString(undefined, { maximumFractionDigits: 3 });
 }
+function fmtAvg(n) { return Number(n || 0).toFixed(2); }
 
 function updateSeasonTotals() {
   const sum = (arr, k) => arr.reduce((acc, r) => acc + (Number(r[k]) || 0), 0);
@@ -829,6 +889,10 @@ function initials(name) {
     .join("") || "?";
 }
 
+const portraitManifest = { aleks:"Aleks.webp", alister:"Alister.webp", anio:"Anio.webp", anis:"Anis.webp", asa:"Asa.webp", ayele:"Ayele.webp", cesar:"Cesar.webp", drew:"Drew.webp", duy:"Duy.webp", elvin:"Elvin.webp", flo:"Flo.webp", jason:"Jason.webp", miguel:"Miguel.webp", neo:"Neo.webp", nueng:"Nueng.webp", rahmat:"Rahmat.webp", sasa:"Sasa.webp", saša:"Sasa.webp", aleksandarstankovic:"Sasa.webp", tuan:"Tuan.webp" };
+function portraitFor(name) { return portraitManifest[String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().replace(/\s+/g, "")] || null; }
+function playerVisual(name, className="player-avatar") { const file = portraitFor(name); const fallback = `<span class="${className} avatar-fallback">${initials(name)}</span>`; return file ? `<img class="${className}" src="/assets/players/${file}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'">${fallback}` : fallback; }
+
 function playerUrl(name) {
   return `/player.html?name=${encodeURIComponent(name || "Unknown")}`;
 }
@@ -851,7 +915,6 @@ function renderPodium() {
 
   const order = [top[1], top[0], top[2]].filter(Boolean);
   const classes = { 1: "first", 2: "second", 3: "third" };
-  const medals = { 1: "🥇", 2: "🥈", 3: "🥉" };
 
   el.innerHTML = order.map(player => {
     const rank = player["Rank"];
@@ -862,8 +925,8 @@ function renderPodium() {
 
     return `
       <article class="podium-player ${classes[rank] || ""}">
-        <div class="podium-rank">${medals[rank] || `#${rank}`}</div>
-        <div class="podium-avatar">${initials(name)}</div>
+        <div class="podium-rank">#${String(rank).padStart(2, "0")}</div>
+        <div class="podium-avatar">${playerVisual(name)}</div>
         <div class="podium-name"><a class="podium-link" href="${playerUrl(name)}">${name}</a></div>
         <div class="podium-total">${ga}</div>
         <div class="podium-label">Goals + Assists</div>
@@ -894,14 +957,14 @@ function render() {
   for (const r of filtered) {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td>${fmt(r["Rank"])}</td><td><a class="player-link" href="${playerUrl(r["Player Name"])}">${r["Player Name"]}</a></td>
+      <td>${fmt(r["Rank"])}</td><td class="player-cell">${playerVisual(r["Player Name"], "table-avatar")}<a class="player-link" href="${playerUrl(r["Player Name"])}">${r["Player Name"]}</a></td>
       <td>${fmt(r["Total games played (All season stats)"])}</td>
       <td>${fmt(r["Total goals  (All season stats)"])}</td>
       <td>${fmt(r["Total Assists (All season stats)"])}</td>
       <td>${fmt(r["Total goals +Assists(All season )"])}</td>
-      <td>${fmt(r["Average goals per game"])}</td>
-      <td>${fmt(r["Average assists per game"])}</td>
-      <td>${fmt(r["Average Total contribution"])}</td>
+      <td class="avg-stat">${fmtAvg(r["Average goals per game"])}</td>
+      <td class="avg-stat">${fmtAvg(r["Average assists per game"])}</td>
+      <td class="avg-stat">${fmtAvg(r["Average Total contribution"])}</td>
     `;
     tb.appendChild(tr);
   }
@@ -1141,8 +1204,21 @@ async function init() {
 }
 
    
+const podiumSection = document.querySelector('.podium-card');
+const controls = document.querySelector('.search');
+const tabs = document.querySelector('.stat-tabs');
+if (podiumSection && controls) podiumSection.parentElement.insertBefore(controls, podiumSection);
+if (podiumSection && tabs) podiumSection.parentElement.insertBefore(tabs, podiumSection);
+
 document.getElementById('q').addEventListener('input', render);
 document.getElementById('sort').addEventListener('change', render);
+document.querySelectorAll('.stat-tabs button').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.stat-tabs button').forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  const key = button.dataset.stat;
+  document.getElementById('sort').value = `${key}|desc`;
+  render();
+}));
 
 init();
 </script>

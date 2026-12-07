@@ -1,0 +1,24 @@
+:root {
+  --sfc-bg: #080F1B;
+  --sfc-surface: #111E30;
+  --sfc-surface-2: #16283D;
+  --sfc-cyan: #65C9E2;
+  --sfc-cyan-soft: #B5E8F4;
+  --sfc-text: #F5F7FA;
+  --sfc-muted: #94A3B8;
+  --sfc-border: #24364A;
+  --sfc-navy-text: #080F1B;
+}
+html, body { background: var(--sfc-bg) !important; color: var(--sfc-text) !important; }
+a { color: var(--sfc-cyan); }
+header, footer, .site-nav, .nav { background-color: var(--sfc-surface); border-color: var(--sfc-border) !important; }
+body > header { max-width: none !important; width: 100%; }
+body > header > .nav, body > header > .site-nav { max-width: 1440px; margin: 0 auto; }
+button, .btn-primary, a.btn-primary { background: var(--sfc-cyan) !important; color: var(--sfc-navy-text) !important; border-color: var(--sfc-cyan) !important; box-shadow: none !important; }
+.btn-ghost, a.btn-ghost { background: var(--sfc-surface-2) !important; color: var(--sfc-text) !important; border-color: var(--sfc-border) !important; }
+nav a, .site-links a { color: var(--sfc-muted) !important; }
+nav a:hover, nav a.active, .site-links a:hover, .site-links a.active { color: var(--sfc-cyan) !important; }
+.card, .section, .surface, .panel, .match-card, .feature-card { background: var(--sfc-surface) !important; border-color: var(--sfc-border) !important; box-shadow: none !important; }
+h1, h2, h3, .section-kicker, .kicker, .brand, .site-brand { color: var(--sfc-text); }
+.brand-logo, .site-brand-mark img { filter: none !important; }
+

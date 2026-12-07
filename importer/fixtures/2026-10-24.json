@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "season": "2026",
+  "date": "2026-10-24",
+  "proposed_gameweek": 32,
+  "confirmed_gameweek": 32,
+  "approved_new_players": ["Robert", "Malak"],
+  "attendance": [
+    {"name": "Aleks", "goals": 5, "assists": 1}, {"name": "Alister", "goals": 4, "assists": 4},
+    {"name": "Anio", "goals": 7, "assists": 1}, {"name": "Anis", "goals": 0, "assists": 1},
+    {"name": "Asa", "goals": 0, "assists": 5}, {"name": "Cesar", "goals": 1, "assists": 2},
+    {"name": "Christian", "goals": 5, "assists": 1}, {"name": "Dani Lee", "goals": 1, "assists": 0},
+    {"name": "Flo", "goals": 2, "assists": 1}, {"name": "Jun", "goals": 4, "assists": 1},
+    {"name": "Long", "goals": 0, "assists": 2}, {"name": "Malak", "goals": 1, "assists": 1},
+    {"name": "Neo", "goals": 1, "assists": 0}, {"name": "Nueng", "goals": 2, "assists": 5},
+    {"name": "Rahmat", "goals": 2, "assists": 2}, {"name": "Robert", "goals": 6, "assists": 1},
+    {"name": "Roberto", "goals": 0, "assists": 1}, {"name": "Sanchez", "goals": 1, "assists": 4},
+    {"name": "Shahrukh", "goals": 3, "assists": 4}, {"name": "Vit", "goals": 0, "assists": 0}
+  ]
+}
