@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "season": "2026",
+  "date": "2026-11-21",
+  "proposed_gameweek": 34,
+  "confirmed_gameweek": 34,
+  "approved_new_players": [
+    "Minh"
+  ],
+  "attendance": [
+    {
+      "name": "Aleks",
+      "goals": 2,
+      "assists": 0
+    },
+    {
+      "name": "Anio",
+      "goals": 3,
+      "assists": 2
+    },
+    {
+      "name": "Anis",
+      "goals": 2,
+      "assists": 0
+    },
+    {
+      "name": "Asa",
+      "goals": 3,
+      "assists": 1
+    },
+    {
+      "name": "Ayele",
+      "goals": 1,
+      "assists": 3
+    },
+    {
+      "name": "Cian",
+      "goals": 2,
+      "assists": 0
+    },
+    {
+      "name": "Duy",
+      "goals": 1,
+      "assists": 2
+    },
+    {
+      "name": "Elvin",
+      "goals": 7,
+      "assists": 3
+    },
+    {
+      "name": "Flo",
+      "goals": 1,
+      "assists": 0
+    },
+    {
+      "name": "Hoang",
+      "goals": 0,
+      "assists": 1
+    },
+    {
+      "name": "Miguel",
+      "goals": 1,
+      "assists": 5
+    },
+    {
+      "name": "Minh",
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "name": "Neo",
+      "goals": 2,
+      "assists": 1
+    },
+    {
+      "name": "Nueng",
+      "goals": 3,
+      "assists": 5
+    },
+    {
+      "name": "Rahmat",
+      "goals": 1,
+      "assists": 0
+    },
+    {
+      "name": "Riley",
+      "goals": 2,
+      "assists": 0
+    },
+    {
+      "name": "Shahrukh",
+      "goals": 4,
+      "assists": 2
+    },
+    {
+      "name": "Simon",
+      "goals": 1,
+      "assists": 3
+    },
+    {
+      "name": "Tuan",
+      "goals": 0,
+      "assists": 1
+    },
+    {
+      "name": "Vit",
+      "goals": 1,
+      "assists": 1
+    }
+  ]
+}

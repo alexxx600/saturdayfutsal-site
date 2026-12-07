@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "season": "2026",
+  "date": "2026-10-31",
+  "proposed_gameweek": 33,
+  "confirmed_gameweek": 33,
+  "approved_new_players": [
+    "Andy",
+    "Cian",
+    "Hoang"
+  ],
+  "attendance": [
+    {
+      "name": "Aleks",
+      "goals": 4,
+      "assists": 1
+    },
+    {
+      "name": "Alister",
+      "goals": 3,
+      "assists": 4
+    },
+    {
+      "name": "Andy",
+      "goals": 1,
+      "assists": 0
+    },
+    {
+      "name": "Anio",
+      "goals": 1,
+      "assists": 3
+    },
+    {
+      "name": "Anis",
+      "goals": 2,
+      "assists": 0
+    },
+    {
+      "name": "Cesar",
+      "goals": 3,
+      "assists": 0
+    },
+    {
+      "name": "Christian",
+      "goals": 4,
+      "assists": 1
+    },
+    {
+      "name": "Cian",
+      "goals": 0,
+      "assists": 1
+    },
+    {
+      "name": "Duy",
+      "goals": 0,
+      "assists": 4
+    },
+    {
+      "name": "Ebay",
+      "goals": 4,
+      "assists": 1
+    },
+    {
+      "name": "Elvin",
+      "goals": 6,
+      "assists": 1
+    },
+    {
+      "name": "Flo",
+      "goals": 1,
+      "assists": 2
+    },
+    {
+      "name": "Hoang",
+      "goals": 0,
+      "assists": 0
+    },
+    {
+      "name": "Miguel",
+      "goals": 1,
+      "assists": 5
+    },
+    {
+      "name": "Neo",
+      "goals": 0,
+      "assists": 4
+    },
+    {
+      "name": "Nueng",
+      "goals": 7,
+      "assists": 4
+    },
+    {
+      "name": "Rahmat",
+      "goals": 3,
+      "assists": 1
+    },
+    {
+      "name": "Robert",
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "name": "Simon",
+      "goals": 1,
+      "assists": 2
+    },
+    {
+      "name": "Tuan",
+      "goals": 1,
+      "assists": 0
+    }
+  ]
+}

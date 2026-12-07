@@ -1,0 +1,26 @@
+{
+  "division": "Division 3",
+  "provisional": true,
+  "matches": [
+    {"round":1,"home":"SFC","away":"Pin Pals","score":{"sfc":11,"opponent":3},"status":"final","goals":[{"player":"Harry","goals":3},{"player":"Anis","goals":2},{"player":"Alister","goals":2},{"player":"Jason","goals":1},{"player":"Duy","goals":1},{"player":"Tuan","goals":1},{"player":"Cesar","goals":1}]},
+    {"round":2,"home":"WiiUnfit","away":"SFC","score":{"sfc":8,"opponent":1},"status":"final","goals":[{"player":"Tuan","goals":2},{"player":"Saša","goals":2},{"player":"Anis","goals":2},{"player":"Jason","goals":1},{"player":"Duy","goals":1}]},
+    {"round":3,"home":"SFC","away":"Saka Potatoes","score":{"sfc":6,"opponent":6},"status":"final","goals":[{"player":"Aleks","goals":2},{"player":"Alister","goals":2},{"player":"Harry","goals":1},{"player":"Tuan","goals":1}]},
+    {"round":4,"home":"Beef Cherki","away":"SFC","score":{"sfc":3,"opponent":2},"status":"final","goals":[{"player":"Jason","goals":1},{"player":"Harry","goals":1},{"player":"Duy","goals":1}]},
+    {"round":5,"home":"SFC","away":"Scoops","score":{"sfc":7,"opponent":5},"status":"final","goals":[{"player":"Jason","goals":2},{"player":"Duy","goals":1},{"player":"Harry","goals":1},{"player":"Cesar","goals":1},{"player":"Saša","goals":1},{"player":"Tuan","goals":1}]},
+    {"round":6,"home":"Stronzies FC","away":"SFC","score":{"sfc":5,"opponent":2},"status":"final","goals_pending":true,"goals":[]}
+  ],
+  "table_summary":{"position":2,"played":6,"wins":5,"draws":1,"losses":0,"points":16,"goals_for":40,"goals_against":19,"goal_difference":21,"unbeaten":6},
+  "standings":[
+    {"position":1,"team":"Gecko United","played":6,"wins":6,"draws":0,"losses":0,"goal_difference":38,"points":18},
+    {"position":2,"team":"SFC","played":6,"wins":5,"draws":1,"losses":0,"goals_for":40,"goals_against":19,"goal_difference":21,"points":16},
+    {"position":3,"team":"STALLIONS","played":7,"wins":5,"draws":0,"losses":2,"goal_difference":28,"points":15},
+    {"position":4,"team":"PSGornu","played":6,"wins":3,"draws":2,"losses":1,"goal_difference":8,"points":11},
+    {"position":5,"team":"Saka Potatoes","played":6,"wins":3,"draws":2,"losses":1,"goal_difference":6,"points":11},
+    {"position":6,"team":"WIIUnfit","played":6,"wins":3,"draws":1,"losses":2,"goal_difference":-6,"points":10},
+    {"position":7,"team":"Scoops","played":6,"wins":3,"draws":0,"losses":3,"goal_difference":6,"points":9},
+    {"position":8,"team":"Stronzies FC","played":7,"wins":1,"draws":2,"losses":4,"goal_difference":-15,"points":5},
+    {"position":9,"team":"Pin Pals","played":7,"wins":1,"draws":1,"losses":5,"goal_difference":-21,"points":4},
+    {"position":10,"team":"Beef Cherki","played":7,"wins":0,"draws":1,"losses":6,"goal_difference":-40,"points":1},
+    {"position":11,"team":"cuh","played":6,"wins":0,"draws":0,"losses":6,"goal_difference":-25,"points":0}
+  ]
+}

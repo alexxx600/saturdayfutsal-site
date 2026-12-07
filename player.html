@@ -1,170 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SFC Player Profile</title>
+<link rel="stylesheet" href="/assets/css/theme.css">
 <style>
-  :root {
-    --brand:#c6ff00;
-    --text:#f8fafc;
-    --muted:#94a3b8;
-    --border:rgba(255,255,255,.08);
-    --glow:rgba(198,255,0,.18);
-  }
-  html, body {
-    margin:0;
-    padding:0;
-    font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-    background:linear-gradient(rgba(8,12,16,.86), rgba(8,12,16,.9)), url('/assets/futsal-bg.jpg') center/cover fixed;
-    color:var(--text);
-  }
-  .site-header {
-    padding:16px 24px;
-    background:rgba(10,14,18,.72);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
-  }
-  .site-nav {
-    max-width:1200px;
-    margin:0 auto;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:18px;
-  }
-  .site-brand {
-    display:flex;
-    align-items:center;
-    gap:10px;
-    color:var(--text);
-    text-decoration:none;
-    font-weight:900;
-    letter-spacing:.04em;
-  }
-  .site-brand-mark {
-    width:42px;
-    height:42px;
-    border-radius:14px;
-    display:grid;
-    place-items:center;
-    background:var(--brand);
-    color:#08110a;
-    box-shadow:0 8px 24px var(--glow);
-  }
-  .site-links {
-    display:flex;
-    align-items:center;
-    gap:8px;
-    flex-wrap:wrap;
-    justify-content:flex-end;
-  }
-  .site-links a {
-    color:#cbd5e1;
-    text-decoration:none;
-    font-size:14px;
-    font-weight:700;
-    padding:9px 12px;
-    border-radius:999px;
-    border:1px solid transparent;
-  }
-  .site-links a:hover, .site-links a.active {
-    color:#08110a;
-    background:var(--brand);
-  }
-  main {
-    max-width:900px;
-    margin:42px auto;
-    padding:0 16px 40px;
-  }
-  .profile-card {
-    background:rgba(16,22,30,.9);
-    border:1px solid var(--border);
-    border-radius:28px;
-    padding:32px;
-    box-shadow:0 18px 60px rgba(0,0,0,.28);
-  }
-  .kicker {
-    display:inline-block;
-    margin-bottom:14px;
-    padding:6px 12px;
-    border-radius:999px;
-    background:rgba(198,255,0,.12);
-    color:var(--brand);
-    border:1px solid rgba(198,255,0,.22);
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:.12em;
-  }
-  h1 {
-    margin:0;
-    font-size:clamp(44px, 8vw, 82px);
-    line-height:.95;
-    letter-spacing:-.05em;
-  }
-  p {
-    color:#cbd5e1;
-    line-height:1.6;
-    max-width:680px;
-  }
-  .actions {
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-top:22px;
-  }
-  .btn {
-    display:inline-block;
-    text-decoration:none;
-    background:var(--brand);
-    color:#08110a;
-    font-weight:900;
-    padding:12px 16px;
-    border-radius:14px;
-  }
-  .btn.secondary {
-    background:rgba(255,255,255,.06);
-    color:var(--text);
-    border:1px solid var(--border);
-  }
-  footer { text-align:center; color:#94a3b8; font-size:12px; padding:24px; }
+body{margin:0;background:var(--sfc-bg);color:var(--sfc-text);font:16px system-ui}
+.site-header{background:var(--sfc-surface);border-bottom:1px solid var(--sfc-border);padding:14px 24px}
+.site-nav{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-brand{display:flex;align-items:center;gap:12px;color:var(--sfc-text);text-decoration:none;font-weight:900;font-size:20px}
+.site-brand-mark{width:58px;height:58px;object-fit:contain}.site-links{display:flex;gap:24px;flex-wrap:wrap}.site-links a{color:var(--sfc-muted);text-decoration:none;font-weight:800}.site-links a.active,.site-links a:hover{color:var(--sfc-cyan)}
+main{max-width:1440px;margin:30px auto;padding:0 24px 50px}.surface{background:var(--sfc-surface);border:1px solid var(--sfc-border);padding:22px;border-radius:4px;margin-bottom:16px}
+.profile-hero{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:center}.portrait{width:230px;height:270px;object-fit:cover;background:var(--sfc-surface-2)}.portrait-fallback{display:grid;place-items:center;color:var(--sfc-cyan);font-size:64px;font-weight:900}
+.kicker{color:var(--sfc-cyan);font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:900}h1{font-size:clamp(48px,8vw,96px);line-height:.9;margin:10px 0}.muted{color:var(--sfc-muted)}select{background:var(--sfc-surface-2);color:var(--sfc-text);border:1px solid var(--sfc-border);padding:10px 12px;border-radius:3px}
+.stats-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}.stat{background:var(--sfc-surface-2);padding:14px;border-top:2px solid var(--sfc-cyan)}.stat strong{display:block;color:var(--sfc-cyan);font-size:26px}.stat span{color:var(--sfc-muted);font-size:11px;text-transform:uppercase}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.hero-stat{background:var(--sfc-surface-2);padding:12px;border-top:2px solid var(--sfc-cyan)}.hero-stat strong{display:block;color:var(--sfc-cyan);font-size:28px}.hero-stat span{color:var(--sfc-muted);font-size:11px;text-transform:uppercase}
+.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}.rank-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rank{background:var(--sfc-surface-2);padding:14px}.rank strong{display:block;color:var(--sfc-cyan);font-size:24px}.rank span{font-size:11px;color:var(--sfc-muted);text-transform:uppercase}
+.chart-wrap{position:relative;padding-left:28px}.chart{height:210px;display:flex;align-items:end;gap:10px;border-bottom:1px solid var(--sfc-border);padding:16px 4px 0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 51px,rgba(148,163,184,.12) 52px)}.bar-group{height:100%;flex:1;display:flex;align-items:end;gap:3px;position:relative}.bar{flex:1;background:var(--sfc-cyan);min-height:2px}.bar.assist{background:#5c86c9}.bar-label{position:absolute;bottom:-24px;left:0;right:0;text-align:center;color:var(--sfc-muted);font-size:10px}.legend{display:flex;gap:16px;color:var(--sfc-muted);font-size:12px;margin-bottom:8px}.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--sfc-cyan)}.legend i.assist{background:#5c86c9}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px;border-bottom:1px solid var(--sfc-border);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--sfc-muted);font-size:11px;text-transform:uppercase}td{color:var(--sfc-text)}.empty{padding:18px;color:var(--sfc-muted)}
+@media(max-width:900px){.stats-grid{grid-template-columns:repeat(4,1fr)}.two-col{grid-template-columns:1fr}.profile-hero{grid-template-columns:160px 1fr}.portrait{width:160px;height:210px}}
+@media(max-width:600px){.site-nav{align-items:flex-start;flex-direction:column}.site-links{gap:14px}.profile-hero{grid-template-columns:1fr}.portrait{width:150px;height:180px}.stats-grid,.hero-stats{grid-template-columns:repeat(2,1fr)}.rank-grid{grid-template-columns:repeat(2,1fr)}main{padding:0 16px 35px}.surface{padding:16px;overflow:auto}}
 </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="site-nav">
-    <a class="site-brand" href="/index.html"><span class="site-brand-mark">SFC</span><span>Saturday Futsal</span></a>
-    <nav class="site-links" aria-label="Main navigation">
-      <a href="/index.html">Home</a>
-      <a href="/stats.html">Stats</a>
-      <a href="#">RSVP</a>
-      <a href="/player.html" class="active">Players</a>
-      <a href="#">News</a>
-    </nav>
-  </div>
-</header>
+<header class="site-header"><div class="site-nav"><a class="site-brand" href="/index.html"><img class="site-brand-mark" src="/assets/branding/sfc-logo-reference.webp" alt="SFC">Saturday Futsal</a><nav class="site-links"><a href="/index.html">Home</a><a href="/stats.html">Stats</a><a href="/gallery.html">Gallery</a><a class="active" href="/player.html">Players</a></nav></div></header>
 <main>
-  <section class="profile-card">
-    <div class="kicker">PLAYER PROFILE</div>
-    <h1 id="playerName">Player</h1>
-    <p>
-      Player profile dashboards are coming in the next version. This page is already linked from the stats table so we can build the full profile experience here next.
-    </p>
-    <p>
-      Planned stats: games, goals, assists, goals + assists, averages, season rank and gameweek-by-gameweek performance.
-    </p>
-    <div class="actions">
-      <a class="btn" href="/stats.html">Back to Stats</a>
-      <a class="btn secondary" href="/index.html">Home</a>
-    </div>
-  </section>
-</main>
-<footer>Saturday Futsal Club • Player profiles placeholder v1.2.2</footer>
+<section class="surface profile-hero"><div id="portrait" class="portrait portrait-fallback">SFC</div><div><div class="kicker">Player performance dashboard</div><h1 id="playerName">Player</h1><div id="award" class="kicker" style="display:none"></div><div class="hero-stats" id="heroStats"></div><p class="muted">Season selection</p><select id="seasonSelect"></select><p><a class="muted" href="/stats.html">← Back to statistics</a></p></div></section>
+<section class="surface"><div class="kicker">Season statistics</div><div class="stats-grid" id="statsGrid"></div></section>
+<div class="two-col"><section class="surface"><div class="kicker">Club rankings</div><div class="rank-grid" id="rankings"></div></section><section class="surface"><div class="kicker">Recent form</div><div id="recent"></div></section></div>
+<section class="surface"><div class="kicker">Performance by gameweek</div><div class="legend"><span><i></i>Goals</span><span><i class="assist"></i>Assists</span></div><div class="chart-wrap"><div class="muted" style="position:absolute;left:0;top:50%;font-size:11px">G/A</div><div id="chart" class="chart"></div></div></section>
+<section class="surface"><div class="kicker">Matchday history</div><div id="history"></div><button id="historyToggle" style="display:none;background:var(--sfc-surface-2);color:var(--sfc-cyan);border:1px solid var(--sfc-border);padding:8px 12px">Show All</button></section>
+<section class="surface"><div class="kicker">Season comparison</div><div id="comparison"></div></section>
+</main><footer class="muted" style="text-align:center;padding:24px">Saturday Futsal Club · Player profile</footer>
 <script>
-  const params = new URLSearchParams(window.location.search);
-  const name = params.get('name') || 'Player';
-  document.getElementById('playerName').textContent = name;
-  document.title = `${name} | SFC Player Profile`;
-</script>
-</body>
-</html>
+const PB="https://api.saturdayfutsal.com", playerName=new URLSearchParams(location.search).get("name")||"Player";
+const manifest={aleks:"Aleks.webp",alister:"Alister.webp",anio:"Anio.webp",anis:"Anis.webp",asa:"Asa.webp",ayele:"Ayele.webp",cesar:"Cesar.webp",drew:"Drew.webp",duy:"Duy.webp",elvin:"Elvin.webp",flo:"Flo.webp",jason:"Jason.webp",miguel:"Miguel.webp",neo:"Neo.webp",nueng:"Nueng.webp",rahmat:"Rahmat.webp",sasa:"Sasa.webp",tuan:"Tuan.webp"};
+const key=n=>String(n||"").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().replace(/\s+/g,""), aliases={sasa:"Sasa.webp",saša:"Sasa.webp",aleksandarstankovic:"Sasa.webp"}, portrait=aliases[key(playerName)]||manifest[key(playerName)];
+const fmt=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2}), avg=n=>Number(n||0).toFixed(2), initials=n=>String(n||"?").split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
+document.getElementById("playerName").textContent=playerName; document.title=playerName+" | SFC Player Profile";
+if(portrait){const el=document.getElementById("portrait");el.className="portrait";el.innerHTML='<img class="portrait" src="/assets/players/'+portrait+'" alt="'+playerName+'">';}
+async function get(path){const r=await fetch(PB+path);if(!r.ok)throw Error(r.status);return r.json();}
+async function seasonData(season){const m=(await get('/api/collections/matchdays/records?perPage=200&filter=season="'+season.id+'"&sort=date')).items||[];const allApps=[];for(const md of m){const a=(await get('/api/collections/appearances/records?perPage=200&filter=matchday="'+md.id+'"&expand=player')).items||[];allApps.push(...a.map(x=>({md,goals:Number(x.goals||0),assists:Number(x.assists||0),name:x.expand?.player?.display_name||"Unknown"})));}return {matchdays:m,apps:allApps.filter(x=>key(x.name)===key(playerName)),allApps};}
+function render(data,seasons,season){const apps=data.apps, totals=apps.reduce((x,a)=>(x.g+=a.goals,x.a+=a.assists,x),{g:0,a:0}), c=totals.g+totals.a, n=apps.length;
+document.getElementById("statsGrid").innerHTML=[["Appearances",n],["Goals",totals.g],["Assists",totals.a],["Contributions",c],["Goals / App",avg(n?totals.g/n:0)],["Assists / App",avg(n?totals.a/n:0)],["Contrib / App",avg(n?c/n:0)]].map(x=>'<div class="stat"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join("");
+document.getElementById("heroStats").innerHTML=[["Apps",n],["Goals",totals.g],["Assists",totals.a],["Contributions",c]].map(x=>'<div class="hero-stat"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join("");
+const award=document.getElementById("award"); if(key(playerName)==="elvin" && String(season.year||season.display_name||season.name).includes("2025")){award.textContent="2025 Player of the Year";award.style.display="inline-block";}
+const peers={}; for(const a of data.allApps){if(!peers[a.name])peers[a.name]={g:0,a:0,n:0};peers[a.name].g+=a.goals;peers[a.name].a+=a.assists;peers[a.name].n++;peers[a.name].c=peers[a.name].g+peers[a.name].a;}
+const sorted=k=>Object.entries(peers).sort((a,b)=>b[1][k]-a[1][k]);const rank=k=>sorted(k).findIndex(x=>key(x[0])===key(playerName))+1;
+document.getElementById("rankings").innerHTML=[["Goals","g"],["Assists","a"],["Contributions","c"],["Appearances","n"]].map(x=>'<div class="rank"><strong>#'+(rank(x[1])||"-")+'</strong><span>'+x[0]+'</span></div>').join("");
+const ordered=[...apps].sort((a,b)=>new Date(b.md.date)-new Date(a.md.date));const recent=ordered.slice(0,5);const recentAvg=recent.length?recent.reduce((s,a)=>s+a.goals+a.assists,0)/recent.length:0;document.getElementById("recent").innerHTML='<table><thead><tr><th>GW</th><th>G</th><th>A</th><th>G+A</th></tr></thead><tbody>'+recent.map(a=>'<tr><td>'+(a.md.gameweek_number||a.md.round||a.md.date)+'</td><td>'+a.goals+'</td><td>'+a.assists+'</td><td>'+(a.goals+a.assists)+'</td></tr>').join("")+'</tbody></table><p class="muted">Average contributions: <b>'+avg(recentAvg)+'</b></p>';
+const max=Math.max(1,...apps.map(a=>Math.max(a.goals,a.assists)));document.getElementById("chart").innerHTML=ordered.slice().reverse().map(a=>'<div class="bar-group" title="Goals: '+a.goals+' · Assists: '+a.assists+'"><i class="bar" style="height:'+a.goals/max*100+'%"></i><i class="bar assist" style="height:'+a.assists/max*100+'%"></i><span class="bar-label">'+(a.md.gameweek_number||"GW")+'</span></div>').join("");
+const historyRows=ordered.map(a=>'<tr><td>'+(a.md.gameweek_number||a.md.round||a.md.date)+'</td><td>'+a.goals+'</td><td>'+a.assists+'</td><td>'+(a.goals+a.assists)+'</td></tr>');let showingAll=false;const drawHistory=()=>{document.getElementById("history").innerHTML='<table><thead><tr><th>Gameweek</th><th>Goals</th><th>Assists</th><th>Contributions</th></tr></thead><tbody>'+ (showingAll?historyRows:historyRows.slice(0,10)).join("")+'</tbody></table>';const b=document.getElementById("historyToggle");b.style.display=historyRows.length>10?"inline-block":"none";b.textContent=showingAll?"Show Less":"Show All"};drawHistory();document.getElementById("historyToggle").onclick=()=>{showingAll=!showingAll;drawHistory()};
+document.getElementById("comparison").innerHTML='<table><thead><tr><th>Season</th><th>Apps</th><th>Goals</th><th>Assists</th><th>Contrib</th><th>G/App</th></tr></thead><tbody>'+seasons.map(s=>'<tr><td>'+ (s.display_name||s.name||s.year||s.id)+'</td><td>'+ (s.id===season.id?n:"—")+'</td><td>'+ (s.id===season.id?totals.g:"—")+'</td><td>'+ (s.id===season.id?totals.a:"—")+'</td><td>'+ (s.id===season.id?c:"—")+'</td><td>'+ (s.id===season.id?avg(n?totals.g/n:0):"—")+'</td></tr>').join("")+'</tbody></table>';}
+async function init(){try{const seasons=(await get("/api/collections/seasons/records?perPage=50")).items||[];const active=seasons.find(s=>s.status==="active")||seasons[0];const sel=document.getElementById("seasonSelect");sel.innerHTML=seasons.map(s=>'<option value="'+s.id+'" '+(s.id===active.id?"selected":"")+'>'+(s.display_name||s.name||s.year||s.id)+'</option>').join("");const load=async()=>{const season=seasons.find(s=>s.id===sel.value)||active;render(await seasonData(season),seasons,season)};sel.onchange=load;await load();}catch(e){document.getElementById("statsGrid").innerHTML='<div class="empty">Unable to load player data.</div>';console.error(e);}}init();
+async function applyLegacy2025(){try{const rows=await fetch('/data.json').then(r=>r.json()),old=rows.find(r=>key(r['Player Name'])===key(playerName));if(!old)return;const row=[...document.querySelectorAll('#comparison tbody tr')].find(r=>r.cells[0].textContent.includes('2025'));if(!row)return;const n=Number(old['Total games played (All season stats)']||0),g=Number(old['Total goals  (All season stats)']||0),a=Number(old['Total Assists (All season stats)']||0),c=Number(old['Total goals +Assists(All season )']||0);row.innerHTML='<td>2025</td><td>'+n+'</td><td>'+g+'</td><td>'+a+'</td><td>'+c+'</td><td>'+avg(g/n)+'</td><td>'+avg(a/n)+'</td><td>'+avg(c/n)+'</td>';}catch(e){console.warn('Legacy comparison unavailable',e)}}
+setTimeout(applyLegacy2025,1200);
+</script></body></html>
